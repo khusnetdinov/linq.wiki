@@ -356,107 +356,93 @@ Enumerable.range(1,10).shuffle() //=> 1 7 4 8 10 ...
 ```
 
 ## Grouping Methods
-groupBy	Enumerable<Grouping>	T keySelector(T)	
+- **groupBy**	
+```javacript
 Enumerable.range(1,5).groupBy("$%2==0")
 .select("$.key() + ':' + $.toJoinedString('-')")
-false:1-3-5
-true:2-4
-
-T keySelector(T), T elementSelector(T)	
-Enumerable.range(1,5).groupBy("$%2==0","$*10")
-.select("$.key() + ':' + $.toJoinedString('-')")
-false:10-30-50
-true:20-40
-
-Enumerable	T keySelector(T), T elementSelector(T), T resultSelector(T, Enumerable)	
-Enumerable.range(1,5)
-.groupBy("$%2==0","","key,e=>key+':'+e.toJoinedString('-')")
-false:1-3-5
-true:2-4
-
-TK keySelector(T), TE elementSelector(T), TR resultSelector(T, Enumerable),TC compareSelector(TK)	
+//=> false:1-3-5 true:2-4
+Enumerable.range(1,5).groupBy("$%2==0","$*10").select("$.key() + ':' + $.toJoinedString('-')")
+//=> false:10-30-50 true:20-40
+Enumerable.range(1,5).groupBy("$%2==0","","key,e=>key+':'+e.toJoinedString('-')")
+//=> false:1-3-5 true:2-4
 Enumerable.from([{d:new Date(2000,1,1),i:0},{d:new Date(2000,1,1),i:1}])
 .groupBy("$.d","","key,e=>key+':'+e.Select('$.i').toArray()","$.toString()")
-[object Object]
+//=> [object Object]
+```
 
-partitionBy	Enumerable<Grouping>	T keySelector(T)	
+- **partitionBy**
+```javascript
 Enumerable.from([1,2,2,3,3,2,1,1]).partitionBy("i=>i")
 .select("$.key() + ':' + $.toJoinedString('-')")
-1:1
-2:2-2
-3:3-3
-2:2
-1:1-1
-
-T keySelector(T), T elementSelector(T)	
+//=> 1:1 2:2-2 3:3-3 2:2 1:1-1
 Enumerable.from([1,2,2,3,3,2,1,1]).partitionBy("i=>i","i=>i*100")
 .select("$.key() + ':' + $.toJoinedString('-')")
-1:100
-2:200-200
-3:300-300
-2:200
-1:100-100
-
-Enumerable	T keySelector(T), T elementSelector(T), T resultSelector(T, Enumerable)	
+//=> 1:100 2:200-200 3:300-300 2:200 1:100-100
 Enumerable.from([1,2,2,3,3,2,1,1])
 .partitionBy("i=>i","i=>i","key,e=>key+':'+e.toJoinedString('-')")
-1:1
-2:2-2
-3:3-3
-2:2
-1:1-1
-
-TK keySelector(T), TE elementSelector(T), TR resultSelector(T, Enumerable), TC compareSelector(TK)	
+//=> 1:1 2:2-2 3:3-3 2:2 1:1-1
 Enumerable.from([{d:new Date(2000,1,1),i:0},{d:new Date(2000,1,1),i:1}])
 .partitionBy("$.d","","key,e=>key+':'+e.Select('$.i').toArray()","$.toString()")
-[object Object]
+//=> [object Object]
+```
 
-buffer	Enumerable<Array>	int count	
+- **buffer**
+```javascript
 Enumerable.range(1,10).buffer(4)
-1,2,3,4
-5,6,7,8
-9,10
+//=> 1,2,3,4 5,6,7,8 9,10
+```
+
 ## Aggregate Methods
-aggregate	T	T func(T, T)	
-Enumerable.range(1,5).aggregate("a,b=>a*b")
-T seed, T func(T, T)	
-Enumerable.range(1,10).aggregate(100,"a,b=>a+b")
-T seed, T func(T, T), T resultSelector(T)	
-Enumerable.range(1,10).aggregate(100,"a,b=>a+b","$*10")
-average	Number	()	
-Enumerable.range(1,10).average()
-Number selector(T)	
-Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}])
-.average("$.b")
-count	Number	()	
-Enumerable.range(1,10).count()
-bool predicate(T)	
-Enumerable.range(1,10).count("$>7")
-max	Number	()	
-Enumerable.range(1,10).max()
-Number selector(T)	
-Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}])
-.max("$.b")
-min	Number	()	
-Enumerable.range(1,10).min()
-Number selector(T)	
-Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}])
-.min("$.b")
-maxBy	T	Number selector(T)	
-Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}])
-.maxBy("$.b").a
-minBy	T	Number selector(T)	
-Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}])
-.minBy("$.b").a
-sum	Number	()	
-Enumerable.range(1,10).sum()
-Number selector(T)	
-Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}])
-.sum("$.b")
+- **aggregate**
+```javascript
+Enumerable.range(1,5).aggregate("a,b=>a*b") //=> 120
+Enumerable.range(1,10).aggregate(100,"a,b=>a+b") //=> 155
+Enumerable.range(1,10).aggregate(100,"a,b=>a+b","$*10") //=> 1550
+```
+
+- **average**
+```javascript
+Enumerable.range(1,10).average() //=> 5.5
+Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}]).average("$.b") //=> 11.66
+```
+
+- **count**
+```javascript
+Enumerable.range(1,10).count() //=> 10
+Enumerable.range(1,10).count("$>7") //=> 3
+```
+
+- **max**
+```javascript
+Enumerable.range(1,10).max() //=> 10
+Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}]).max("$.b") //=> 20
+```
+
+- **min**
+```javascript
+Enumerable.range(1,10).min() //=> 1
+Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}]).min("$.b") //=> 5
+```
+
+- **maxBy**
+```javascript
+Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}]).maxBy("$.b").a //=> bar
+```
+
+- **minBy**
+```javascript
+Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}]).minBy("$.b").a //=> foo
+```
+
+- **sum**
+```javascript
+Enumerable.range(1,10).sum() //=> 55
+Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}]).sum("$.b") //=> 35
+```
+
 ## Paging Methods
-elementAt	T	int index	
-Enumerable.range(1,10).elementAt(3)
-4
+elementAt
+Enumerable.range(1,10).elementAt(3) //=> 4
 
 elementAtOrDefault	T	int index, T defaultValue	
 Enumerable.range(1,10).elementAtOrDefault(15,-1)
