@@ -24,15 +24,11 @@ Enumerable.empty() //=> []
 ```javascript
 var arr = [1,124,"aaa",function(){},false];
 Enumerable.from(arr) //=> 1 124 aaa function(){} false
-
 var obj = {a:3,b:"3",z:function(){},d:true};
 Enumerable.from(obj).select("$.key + ':' + $.value")//=> a:3 b:3 d:true
-
 var node = document.getElementsByTagName("h2");
 Enumerable.from(node).select("$.innerHTML") //=> Show inner text of all h2 elements
-
 Enumerable.from(5) //=> 5
-
 Enumerable.from("foobar") //=> f o o b a r
 ```
 
@@ -49,13 +45,10 @@ Enumerable.matches("xbcyBCzbc", /(.)bc/i)
 //=> index=3 all=yBC capture=y
 //=> index=6 all=zbc capture=z
 
-Enumerable.matches("xbcyBCzbc", "(.)bc")
-.select("'index='+$.index+' all='+$[0]+' capture='+$[1]")
+Enumerable.matches("xbcyBCzbc", "(.)bc").select("'index='+$.index+' all='+$[0]+' capture='+$[1]")
 //=> index=0 all=xbc capture=x
 //=> index=6 all=zbc capture=z
-	
-Enumerable.matches("xbcyBCzbc", "(.)bc", "i")
-.select("'index='+$.index+' all='+$[0]+' capture='+$[1]")
+Enumerable.matches("xbcyBCzbc", "(.)bc", "i").select("'index='+$.index+' all='+$[0]+' capture='+$[1]")
 index=0 all=xbc capture=x
 index=3 all=yBC capture=y
 index=6 all=zbc capture=z
@@ -125,20 +118,18 @@ Enumerable.unfold(5, "$+3").take(3) //=> 5 8 11
 ```javascript	
 Enumerable.make(1).traverseBreadthFirst("$+$").take(5) //=> 1 2 4 8 16
 Enumerable.make(1).traverseBreadthFirst("$+$","$*$").take(5) //=> 1 4 16 64 256
-Enumerable.make(document.body)
-.traverseBreadthFirst("$.childNodes", "v,n=>{value:v,nestLevel:n}")
-.where("$.nestLevel<3 && $.value.nodeType == 1")
-.select("$.nestLevel + ':' + $.value.tagName") //=> 0:BODY 1:H1 1:P 1:H2 1:TABLE ...
+Enumerable.make(document.body).traverseBreadthFirst("$.childNodes", "v,n=>{value:v,nestLevel:n}")
+.where("$.nestLevel<3 && $.value.nodeType == 1").select("$.nestLevel + ':' + $.value.tagName")
+//=> 0:BODY 1:H1 1:P 1:H2 1:TABLE ...
 ```
 
 - **traverseDepthFirst**	
 ```javascript
 Enumerable.make(1).traverseDepthFirst("$+$").take(5) //=> 1 2 4 8 16
 Enumerable.make(1).traverseDepthFirst("$+$","$*$").take(5) //=> 1 4 16 64 256
-Enumerable.make(document.body)
-.traverseDepthFirst("$.childNodes", "v,n=>{value:v,nestLevel:n}")
-.where("$.nestLevel<3 && $.value.nodeType == 1")
-.select("$.nestLevel + ':' + $.value.tagName") //=> 0:BODY 1:H1 1:P
+Enumerable.make(document.body).traverseDepthFirst("$.childNodes", "v,n=>{value:v,nestLevel:n}")
+.where("$.nestLevel<3 && $.value.nodeType == 1").select("$.nestLevel + ':' + $.value.tagName")
+//=> 0:BODY 1:H1 1:P
 ```
 
 - **flatten**
@@ -149,8 +140,7 @@ Enumerable.from(array).flatten() //=> 1 234 2 62 3 234 5 3
 
 - **pairwise**
 ```javascript	
-Enumerable.range(1,4)
-.pairwise("prev,next=>prev + ':' + next") //=> 1:2 2:3 3:4 4:5
+Enumerable.range(1,4).pairwise("prev,next=>prev + ':' + next") //=> 1:2 2:3 3:4 4:5
 ```
 
 - **scan**
@@ -163,7 +153,8 @@ Enumerable.range(1,4).scan(100,"a,b=>a+b","$*10") //=> 100 101 103 106
 - **select**
 ```javascript	
 Enumerable.range(1,4).select("$*10") //=> 10 20 30 40
-Enumerable.rangeDown(10,10).select("value,index=>index + ':' + value") //=> 0:10 1:9 2:8 3:7 4:6 5:5 6:4 7:3 8:2 9:1
+Enumerable.rangeDown(10,10).select("value,index=>index + ':' + value")
+//=> 0:10 1:9 2:8 3:7 4:6 5:5 6:4 7:3 8:2 9:1
 ```
 
 - **selectMany**	
@@ -199,29 +190,15 @@ Enumerable.rangeDown(10,10).zip(Enumerable.range(1,10),"outer,inner,index=>index
 ```
 
 ## Join Methods
-join	Enumerable	T[] inner, T outerKeySelector(T), T innerKeySelector(T), T resultSelector(T, T)	
+- **join**
 var array1 = [13,413,5,135,61,631,13,61,3];
 var array2 = [13,134,53,6,3,7,13,7,7,135,61,3,13];
-Enumerable.from(array1)
-.join(array2,"","","outer,inner=>outer + ':' + inner")
-13:13
-13:13
-13:13
-135:135
-61:61
-13:13
-13:13
-13:13
-61:61
-3:3
-3:3
-
-T[] inner, T outerKeySelector(T), T innerKeySelector(T), T resultSelector(T, T), T compareSelector(T)	
+Enumerable.from(array1).join(array2,"","","outer,inner=>outer + ':' + inner")
+//=> 13:13 13:13 13:13 135:135 61:61 13:13 13:13 13:13 61:61 3:3 3:3
 var array1 = [10,405,50,135];
 var array2 = [1,4,7,8];
-Enumerable.from(array1)
-.join(array2,"","","outer,inner=>outer + ':' + inner","$%2==0")
-10:4
+Enumerable.from(array1).join(array2,"","","outer,inner=>outer + ':' + inner","$%2==0")
+//=> 10:4
 10:8
 405:1
 405:7
@@ -1110,32 +1087,48 @@ Enumerable.range(1,10).getEnumerator().current()
 dispose	void	()	
 Enumerable.range(1,10).getEnumerator().dispose()
 ## Dictionary
-add	void	TKey key, TValue value	
+- **add**
+```javascript
 Enumerable.empty().toDictionary().add(1, 'aaa')
-get	TValue	TKey key	
+```
+
+- **get**
+```javascript	
 Enumerable.empty().toDictionary().get(1)
-set	Boolean	TKey key, TValue value	
-Enumerable.empty().toDictionary().set(1, 'zzz')
-false
+```
 
-contains	Boolean	TKey key	
-Enumerable.empty().toDictionary().contains(1)
-false
+- **set**
+```javascript
+Enumerable.empty().toDictionary().set(1, 'zzz') //=> false
+```
 
-clear	void	()	
-Enumerable.empty().toDictionary().clear()
-remove	void	TKey key	
-Enumerable.empty().toDictionary().remove(1)
-count	Number	()	
-Enumerable.empty().toDictionary().count()
-0
+- **contains**
+```javascript	
+Enumerable.empty().toDictionary().contains(1) //=> false
+```
 
-toEnumerable	Enumerable	()	
+- **clear**
+```javascript	
+Enumerable.empty().toDictionary().clear() //=> clear it
+```
+
+- **remove**
+```javascript
+Enumerable.empty().toDictionary().remove(1) //=> remove it
+```
+
+- **count**
+```javascript
+Enumerable.empty().toDictionary().count() //=> 0
+```
+
+- **toEnumerable**
+```javascript	
 var dict = Enumerable.empty().toDictionary();
 dict.add("foo", 10); dict.add("bar", 200);
 dict.toEnumerable().select("$.key + ':' + $.value")
-foo:10
-bar:200
+//=> foo:10 bar:200
+```
 
 ## Lookup
 - **get**	
