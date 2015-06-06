@@ -142,7 +142,7 @@ Enumerable.unfold(5, "$+3").take(3) //=> 5 8 11
 Enumerable.from([{x:1,s:'a'},{x:1,s:'z'}]).toLookup("$.x").get(1).select("$.x + ':' + $.s")
 //=> 1:a 1:z
 
-//=> contains**	
+- **contains**	
 Enumerable.from([{x:1,s:'a'},{x:1,s:'z'}]).toLookup("$.x").contains(1)
 //=> true
 
