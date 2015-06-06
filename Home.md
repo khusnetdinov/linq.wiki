@@ -214,274 +214,144 @@ Enumerable.from(array1).groupJoin(array2,"","","outer,lookup=>outer + ':' + look
 ```
 
 ## Set Methods
-all	Boolean	bool predicate(T)	
-Enumerable.range(1,10).all("$<5")
-false
+- **all**
+```javascript	
+Enumerable.range(1,10).all("$<5") //=> false
+Enumerable.range(1,10).all("$<15") //=> true
+```
 
-Enumerable.range(1,10).all("$<15")
-true
+- **any**
+```javascript	
+Enumerable.range(1,0).any() //=>false
+Enumerable.range(1,10).any() //=> true
+Enumerable.range(1,10).any("$==5") //=> true
+Enumerable.range(1,10).any("$==15") //=> false
+```
 
-any	Boolean	()	
-Enumerable.range(1,0).any()
-false
+- **concat**
+```javascript
+Enumerable.range(1,5).concat(Enumerable.repeat("foo",5)) //=> 1 2 3 4 5 foo ...
+```
 
-Enumerable.range(1,10).any()
-true
+- **insert**
+```javascript
+Enumerable.range(1,5).insert(3,Enumerable.repeat("foo",5)) //=> 1 2 3 foo foo ... 4 5
+```
 
-bool predicate(T)	
-Enumerable.range(1,10).any("$==5")
-true
+- **alternate**
+```javascript
+Enumerable.range(1,5).alternate(-1) //=> 1 -1 2 -1 3 -1 4 -1 5
+```
 
-Enumerable.range(1,10).any("$==15")
-false
+- **contains**
+```javascript
+Enumerable.range(1,5).contains(3) //=> true
+Enumerable.range(1,5).contains(10) //=> false
+Enumerable.range(1,5).Select("{test:$}").contains(3) //=> error
+Enumerable.range(1,5).Select("{test:$}").contains(3,"$.test") //=> error
+```
 
-concat	Enumerable	T[] second	
-Enumerable.range(1,5).concat(Enumerable.repeat("foo",5))
-1
-2
-3
-4
-5
-foo
-foo
-foo
-foo
-foo
+- **defaultIfEmpty**
+```jabascript
+Enumerable.range(1,5).defaultIfEmpty("default") //=> 1 2 3 4 5
+Enumerable.range(1,0).defaultIfEmpty("default") //=> default
+```
 
-insert	Enumerable	int index, T[] second	
-Enumerable.range(1,5).insert(3,Enumerable.repeat("foo",5))
-1
-2
-3
-foo
-foo
-foo
-foo
-foo
-4
-5
-
-alternate	Enumerable	T value	
-Enumerable.range(1,5).alternate(-1)
-1
--1
-2
--1
-3
--1
-4
--1
-5
-
-contains	Boolean	T value	
-Enumerable.range(1,5).contains(3)
-true
-
-Enumerable.range(1,5).contains(10)
-false
-
-T value, T compareSelector(T)	
-Enumerable.range(1,5).Select("{test:$}").contains(3)
-error
-
-Enumerable.range(1,5).Select("{test:$}").contains(3,"$.test")
-error
-
-defaultIfEmpty	Enumerable	T defaultValue	
-Enumerable.range(1,5).defaultIfEmpty("default")
-1
-2
-3
-4
-5
-
-Enumerable.range(1,0).defaultIfEmpty("default")
-default
-
-distinct	Enumerable	()	
+- **distinct**	
+```javascript
 var array = [1,412,5,3,5,412,7];
-Enumerable.from(array).distinct()
-1
-412
-5
-3
-7
-
-T compareSelector(T)	
+Enumerable.from(array).distinct() //=> 1 412 5 3 7
 var seq = Enumerable.range(1,10).Select("{test:$%3}");
-seq.distinct("$.test").select("$.test")
-error
+seq.distinct("$.test").select("$.test") //=> error
+```
 
-except	Enumerable	T[] second	
+- **except**
+```javascript
 var array1 = [1,412,5,3,5,412,7];
 var array2 = [20,12,5,5,7,310];
-Enumerable.from(array1).except(array2)
-1
-412
-3
-
-T[] second, T compareSelector(T)	
+Enumerable.from(array1).except(array2) //=> 1 412 3
 var seq1 = Enumerable.range(1,10).select("{test:$%5}");
 var seq2 = Enumerable.range(1,10).select("{test:$%2}");
-seq1.except(seq2,"$.test").select("$.test")
-2
-3
-4
+seq1.except(seq2,"$.test").select("$.test") //=> 2 3 4
+```
 
-intersect	Enumerable	T[] second	
+- **intersect**
+```javascript
 var array1 = [1,412,5,3,5,412,7];
 var array2 = [20,12,5,5,7,310];
-Enumerable.from(array1).intersect(array2)
-5
-7
-
-T[] second, T compareSelector(T)	
+Enumerable.from(array1).intersect(array2) //=> 5 7
 var seq1 = Enumerable.range(1,10).select("{test:$%5}");
 var seq2 = Enumerable.range(1,10).select("{test:$%2}");
-seq1.intersect(seq2,"$.test").select("$.test")
-1
-0
+seq1.intersect(seq2,"$.test").select("$.test") //=> 1 0
+```
 
-sequenceEqual	Boolean	T[] second	
-Enumerable.range(1,5).sequenceEqual(Enumerable.range(1,5))
-true
+- **sequenceEqual**
+```javascript
+Enumerable.range(1,5).sequenceEqual(Enumerable.range(1,5)) //=> true
+Enumerable.range(1,5).sequenceEqual(Enumerable.range(1,6)) //=> false
+Enumerable.range(1,10).select("{test:$%5}").sequenceEqual(Enumerable.range(1,10).select("{test:$%5}"),"$.test") //=> true
+```
 
-Enumerable.range(1,5).sequenceEqual(Enumerable.range(1,6))
-false
-
-T[] second, T compareSelector(T)	
-Enumerable.range(1,10).select("{test:$%5}")
-.sequenceEqual(Enumerable.range(1,10).select("{test:$%5}"),"$.test")
-true
-
-union	Enumerable	T[] second	
+- **union**
+```javascript	
 var array1 = [1,412,5,3,5,412,7];
 var array2 = [20,12,5,5,7,310];
-Enumerable.from(array1).union(array2)
-1
-412
-5
-3
-7
-20
-12
-310
-
-T[] second, T compareSelector(T)	
+Enumerable.from(array1).union(array2) //=> 1 1 412 5 3 7 20 12 310 
 var seq1 = Enumerable.range(1,5).select("{test:$}");
 var seq2 = Enumerable.range(3,7).select("{test:$}");
-seq1.union(seq2,"$.test").select("$.test")
-1
-2
-3
-4
-5
-6
-7
-8
-9
+seq1.union(seq2,"$.test").select("$.test") //=> 1 2 3 4 5 6 7 8 9
+```
+
 ## Ordering Methods
-orderBy	OrderedEnumerable	()	
+- **orderBy**
 var array = [1,51,61,75,8,35,43];
-Enumerable.from(array).orderBy()
-1
-8
-35
-43
-51
-61
-75
-
-T keySelector(T)	
+Enumerable.from(array).orderBy() //=> 1 8 35 43 51 61 75
 var array = [{a:"a"},{a:"z"},{a:"k"},{a:"l"},{a:"m"},{a:"c"}];
-Enumerable.from(array).orderBy("$.a").select("$.a")
-a
-c
-k
-l
-m
-z
+Enumerable.from(array).orderBy("$.a").select("$.a") //=> a c k l m z
+```
 
-orderByDescending	OrderedEnumerable	()	
+- **orderByDescending**	
+```javascript
 var array = [1,51,61,75,8,35,43];
-Enumerable.from(array).orderByDescending()
-75
-61
-51
-43
-35
-8
-1
-
-T keySelector(T)	
+Enumerable.from(array).orderByDescending() //=> 75 61 51 43 35 81
 var array = [{a:"a"},{a:"z"},{a:"k"},{a:"l"},{a:"m"},{a:"c"}];
-Enumerable.from(array).orderByDescending("$.a").select("$.a")
-z
-m
-l
-k
-c
-a
+Enumerable.from(array).orderByDescending("$.a").select("$.a") //=> z m l k c a
+```
 
-thenBy	OrderedEnumerable	T keySelector(T)	
-var list = [
-           { a: 2, b: 4, c: 1 },
+- **thenBy**
+```javascript
+var list = [{ a: 2, b: 4, c: 1 },
            { a: 2, b: 3, c: 7 },
            { a: 2, b: 3, c: 3 },
            { a: 4, b: 7, c: 5 },
            { a: 7, b: 3, c: 2 },
            { a: 4, b: 1, c: 5 }];
-Enumerable.from(list).orderBy("$.a").thenBy("$.c").thenBy("$.b")
-.select("$.a + ':' + $.b + ':' + $.c")
-2:4:1
-2:3:3
-2:3:7
-4:1:5
-4:7:5
-7:3:2
+Enumerable.from(list).orderBy("$.a").thenBy("$.c").thenBy("$.b").select("$.a + ':' + $.b + ':' + $.c")
+//=> 2:4:1 2:3:3 2:3:7 4:1:5 4:7:5 7:3:2
+```
 
-thenByDescending	OrderedEnumerable	T keySelector(T)	
-var list = [
-           { a: 2, b: 4, c: 1 },
+- **thenByDescending**
+```javascript
+var list = [{ a: 2, b: 4, c: 1 },
            { a: 2, b: 3, c: 7 },
            { a: 2, b: 3, c: 3 },
            { a: 4, b: 7, c: 5 },
            { a: 7, b: 3, c: 2 },
            { a: 4, b: 1, c: 5 }];
-Enumerable.from(list).orderBy("$.a").thenByDescending("$.c").thenByDescending("$.b")
-.select("$.a + ':' + $.b + ':' + $.c")
-2:3:7
-2:3:3
-2:4:1
-4:7:5
-4:1:5
-7:3:2
+Enumerable.from(list).orderBy("$.a").thenByDescending("$.c").thenByDescending("$.b").select("$.a + ':' + $.b + ':' + $.c")
+//=> 2:3:7 2:3:3 2:4:1 4:7:5 4:1:5 7:3:2
+```
 
-reverse	Enumerable	()	
-Enumerable.range(1,10).reverse()
-10
-9
-8
-7
-6
-5
-4
-3
-2
-1
+- **reverse**
+```javascript
+Enumerable.range(1,10).reverse() //=> 10 9 8 7 ... 1
+```
 
-shuffle	Enumerable	()	
-Enumerable.range(1,10).shuffle()
-1
-7
-4
-8
-10
-9
-3
-5
-6
-2
+- **shuffle**
+```javascript	
+Enumerable.range(1,10).shuffle() //=> 1 7 4 8 10 ...
+```
+
 ## Grouping Methods
 groupBy	Enumerable<Grouping>	T keySelector(T)	
 Enumerable.range(1,5).groupBy("$%2==0")
