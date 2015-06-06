@@ -63,5 +63,58 @@ index=6 all=zbc capture=z
 
 - **range**
 ```javascript
-Enumerable.range(10,5,3) #=> 10 13 16 19 22
+Enumerable.range(10,5,3) //=> 10 13 16 19 22
+```
+
+- **rangeDown**
+```javascript	
+Enumerable.rangeDown(10,5) //=> 10 9 8 7 6	
+Enumerable.rangeDown(10,5,3) //=> 10 7 4 1 -2
+```
+
+- **rangeTo**
+```javascript	
+Enumerable.rangeTo(10,13) //=> 10 11 12 13
+Enumerable.rangeTo(2,-1) //=> 2 1 0 -1
+Enumerable.rangeTo(1,2,7) //=> 1 3 5 7
+```
+
+- **repeat**
+```javascript	
+Enumerable.repeat(3).take(5) //=> 3 3 3 3 3
+Enumerable.repeat("foo",3) //=> foo foo foo
+```
+
+- **repeatWithFinalize**
+```javascript
+// var fso = WScript.CreateObject("Scripting.FileSystemObject");
+// Enumerable.repeatWithFinalize(
+//   function () { return fso.OpenTextFile("C:\\file.txt") },
+//   function (ts) { ts.Close() }
+// ).takeWhile(function (ts) { return !ts.AtEndOfStream }).select(function (ts) { return ts.ReadLine() });
+```
+
+- **generate**
+```javascript	
+Enumerable.generate("Math.random()").take(3) //=> 0.023984353058040142 0.3909748124424368 0.02789600961841643
+Enumerable.generate("Math.random()", 3) //=> 0.023984353058040142 0.3909748124424368 0.02789600961841643
+```
+
+- **toInfinity**
+```javascript
+Enumerable.toInfinity().take(3) //=> 1 2 3
+Enumerable.toInfinity(1000).take(3) //=> 1001 1002 1003
+Enumerable.toInfinity(1000,5).take(3) //=> 1000 1005 1010
+```
+
+- **toNegativeInfinity**
+```javascript
+Enumerable.toNegativeInfinity().take(5)
+Enumerable.toNegativeInfinity(1000).take(5)	
+Enumerable.toNegativeInfinity(1000,5).take(5)
+```
+
+- **unfold**
+```javascript
+Enumerable.unfold(5, "$+3").take(10)
 ```
