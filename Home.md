@@ -196,6 +196,7 @@ Enumerable.rangeDown(10,10).zip(Enumerable.range(1,10),"outer,inner=>outer + ':'
 //=> 10:1 9:2 8:3 7:4 6:5 5:6 4:7 3:8 2:9 1:10
 Enumerable.rangeDown(10,10).zip(Enumerable.range(1,10),"outer,inner,index=>index + ':' + outer*inner")
 //=> 0:10 1:18 2:24 3:28 4:30 5:30 6:28 7:24 8:18 9:10
+```
 
 ## Join Methods
 ## Set Methods
