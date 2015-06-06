@@ -139,21 +139,29 @@ Enumerable.unfold(5, "$+3").take(3) //=> 5 8 11
 
 ## Lookup
 - **get**	
+```javascript
 Enumerable.from([{x:1,s:'a'},{x:1,s:'z'}]).toLookup("$.x").get(1).select("$.x + ':' + $.s")
 //=> 1:a 1:z
+```
 
-- **contains**	
+- **contains**
+```javascript
 Enumerable.from([{x:1,s:'a'},{x:1,s:'z'}]).toLookup("$.x").contains(1)
 //=> true
+```
 
-- **count**	
+- **count**
+```javascript
 Enumerable.range(1,5).toLookup().count()
 //=> 5
+```
 
-- **toEnumerable**	
+- **toEnumerable**
+```javascript	
 Enumerable.from([{a:1,s:'foo'},{a:1,s:'bar'},{a:2,s:'zzzzz'}])
 .toLookup("$.a").toEnumerable().select("$.key() + ':' + $.select('$.s').toJoinedString('-')")
 //=> 1:foo-bar 2:zzzzz
+```
 
 ## jQuery Extension(linq.jquery.js)
 - **tojQuery**
