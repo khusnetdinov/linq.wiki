@@ -138,4 +138,28 @@ Enumerable.unfold(5, "$+3").take(3) //=> 5 8 11
 ## Dictionary
 ## Lookup
 ## jQuery Extension(linq.jquery.js)
+- **tojQuery**
+```javascript
+// Enumerable.repeat("foo",10).tojQuery()
+```
+
+- **tojQueryAsArray**
+```javascript
+// Enumerable.repeat("foo",10).tojQueryAsArray()
+```
+
+- **toEnumerable**
+```javascript
+// $("div").toEnumerable()
+```
+
 ## RxJS Extension(linq.rx.js)
+- **toObservable**
+```javascript
+// Enumerable.range(1,10).toObservable()
+```
+
+- **toEnumerable**
+```javascript	
+// Rx.Observable.range(1,10).toEnumerable()
+```
