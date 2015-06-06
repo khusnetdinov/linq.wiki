@@ -118,3 +118,24 @@ Enumerable.toNegativeInfinity(1000,5).take(3) 1000 995 990
 ```javascript
 Enumerable.unfold(5, "$+3").take(3) //=> 5 8 11
 ```
+
+## Projection and Filtering Methods
+## Join Methods
+## Set Methods
+## Ordering Methods
+## Grouping Methods
+## Aggregate Methods
+## Paging Methods
+## Convert Methods
+## Action Methods
+## Functional Methods
+## Error Handling Methods
+## For Debug Methods
+## DisposableEnumerable(inherit Eunmerable)
+## Grouping(inherit Eunmerable)
+## Utils
+## IEnumerator
+## Dictionary
+## Lookup
+## jQuery Extension(linq.jquery.js)
+## RxJS Extension(linq.rx.js)
