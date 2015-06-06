@@ -191,6 +191,7 @@ Enumerable.rangeDown(10,10).zip(Enumerable.range(1,10),"outer,inner,index=>index
 
 ## Join Methods
 - **join**
+```javascript
 var array1 = [13,413,5,135,61,631,13,61,3];
 var array2 = [13,134,53,6,3,7,13,7,7,135,61,3,13];
 Enumerable.from(array1).join(array2,"","","outer,inner=>outer + ':' + inner")
@@ -198,39 +199,20 @@ Enumerable.from(array1).join(array2,"","","outer,inner=>outer + ':' + inner")
 var array1 = [10,405,50,135];
 var array2 = [1,4,7,8];
 Enumerable.from(array1).join(array2,"","","outer,inner=>outer + ':' + inner","$%2==0")
-//=> 10:4
-10:8
-405:1
-405:7
-50:4
-50:8
-135:1
-135:7
-
-groupJoin	Enumerable	T[] inner, T outerKeySelector(T), T innerKeySelector(T), T resultSelector(T, Enumerable)	
+//=> 10:4 10:8 405:1 405:7 50:4 50:8 135:1 135:7
+```
+- **groupJoin**
+```javascript
 var array1 = [13,413,5,135,61,631,13,61,3];
 var array2 = [13,134,53,6,3,7,13,7,7,135,61,3,13];
-Enumerable.from(array1)
-.groupJoin(array2,"","","outer,lookup=>outer + ':' + lookup.toJoinedString('-')")
-13:13-13-13
-413:
-5:
-135:135
-61:61
-631:
-13:13-13-13
-61:61
-3:3-3
-
-T[] inner, T outerKeySelector(T), T innerKeySelector(T), T resultSelector(T, Enumerable), T compareSelector(T)	
+Enumerable.from(array1).groupJoin(array2,"","","outer,lookup=>outer + ':' + lookup.toJoinedString('-')")
+//=> 13:13-13-13 413: 5: 135:135 61:61 ...
 var array1 = [10,405,50,135];
 var array2 = [1,4,7,8];
-Enumerable.from(array1)
-.groupJoin(array2,"","","outer,lookup=>outer + ':' + lookup.toJoinedString('-')","$%2==0")
-10:4-8
-405:1-7
-50:4-8
-135:1-7
+Enumerable.from(array1).groupJoin(array2,"","","outer,lookup=>outer + ':' + lookup.toJoinedString('-')","$%2==0")
+//=> 10:4-8 405:1-7 50:4-8 135:1-7
+```
+
 ## Set Methods
 all	Boolean	bool predicate(T)	
 Enumerable.range(1,10).all("$<5")
