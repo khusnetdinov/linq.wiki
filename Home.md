@@ -113,7 +113,6 @@ Enumerable.unfold(5, "$+3").take(3) //=> 5 8 11
 ```
 
 ## Projection and Filtering Methods
-
 - **traverseBreadthFirst**
 ```javascript	
 Enumerable.make(1).traverseBreadthFirst("$+$").take(5) //=> 1 2 4 8 16
@@ -289,7 +288,8 @@ seq1.intersect(seq2,"$.test").select("$.test") //=> 1 0
 ```javascript
 Enumerable.range(1,5).sequenceEqual(Enumerable.range(1,5)) //=> true
 Enumerable.range(1,5).sequenceEqual(Enumerable.range(1,6)) //=> false
-Enumerable.range(1,10).select("{test:$%5}").sequenceEqual(Enumerable.range(1,10).select("{test:$%5}"),"$.test") //=> true
+Enumerable.range(1,10).select("{test:$%5}")
+.sequenceEqual(Enumerable.range(1,10).select("{test:$%5}"),"$.test") //=> true
 ```
 
 - **union**
@@ -304,6 +304,7 @@ seq1.union(seq2,"$.test").select("$.test") //=> 1 2 3 4 5 6 7 8 9
 
 ## Ordering Methods
 - **orderBy**
+```javascript
 var array = [1,51,61,75,8,35,43];
 Enumerable.from(array).orderBy() //=> 1 8 35 43 51 61 75
 var array = [{a:"a"},{a:"z"},{a:"k"},{a:"l"},{a:"m"},{a:"c"}];
@@ -326,7 +327,8 @@ var list = [{ a: 2, b: 4, c: 1 },
            { a: 4, b: 7, c: 5 },
            { a: 7, b: 3, c: 2 },
            { a: 4, b: 1, c: 5 }];
-Enumerable.from(list).orderBy("$.a").thenBy("$.c").thenBy("$.b").select("$.a + ':' + $.b + ':' + $.c")
+Enumerable.from(list).orderBy("$.a")
+.thenBy("$.c").thenBy("$.b").select("$.a + ':' + $.b + ':' + $.c")
 //=> 2:4:1 2:3:3 2:3:7 4:1:5 4:7:5 7:3:2
 ```
 
@@ -338,7 +340,8 @@ var list = [{ a: 2, b: 4, c: 1 },
            { a: 4, b: 7, c: 5 },
            { a: 7, b: 3, c: 2 },
            { a: 4, b: 1, c: 5 }];
-Enumerable.from(list).orderBy("$.a").thenByDescending("$.c").thenByDescending("$.b").select("$.a + ':' + $.b + ':' + $.c")
+Enumerable.from(list).orderBy("$.a")
+.thenByDescending("$.c").thenByDescending("$.b").select("$.a + ':' + $.b + ':' + $.c")
 //=> 2:3:7 2:3:3 2:4:1 4:7:5 4:1:5 7:3:2
 ```
 
