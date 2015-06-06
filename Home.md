@@ -109,12 +109,12 @@ Enumerable.toInfinity(1000,5).take(3) //=> 1000 1005 1010
 
 - **toNegativeInfinity**
 ```javascript
-Enumerable.toNegativeInfinity().take(5)
-Enumerable.toNegativeInfinity(1000).take(5)	
-Enumerable.toNegativeInfinity(1000,5).take(5)
+Enumerable.toNegativeInfinity().take(3) //=> 0 -1 -2 
+Enumerable.toNegativeInfinity(1000).take(3) //=> 1000 999 998
+Enumerable.toNegativeInfinity(1000,5).take(3) 1000 995 990
 ```
 
 - **unfold**
 ```javascript
-Enumerable.unfold(5, "$+3").take(10)
+Enumerable.unfold(5, "$+3").take(3) //=> 5 8 11
 ```
