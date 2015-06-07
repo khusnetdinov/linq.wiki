@@ -441,247 +441,157 @@ Enumerable.from([{a:"foo",b:5},{a:"bar",b:20},{a:"foobar",b:10}]).sum("$.b") //=
 ```
 
 ## Paging Methods
-elementAt
+- **elementAt**
+```javascript
 Enumerable.range(1,10).elementAt(3) //=> 4
+```
 
-elementAtOrDefault	T	int index, T defaultValue	
-Enumerable.range(1,10).elementAtOrDefault(15,-1)
--1
+- **elementAtOrDefault**
+```javascript	
+Enumerable.range(1,10).elementAtOrDefault(15,-1) //=> -1
+```
 
-first	T	()	
-Enumerable.range(1,10).first()
-1
+- **first**
+```javascript	
+Enumerable.range(1,10).first() //=> 1
+Enumerable.range(1,10).first("$>4") //=> 5
+```
 
-bool predicate(T)	
-Enumerable.range(1,10).first("$>4")
-5
-
-firstOrDefault	T	T defaultValue	
+- **firstOrDefault**
+```javascript
 Enumerable.empty().firstOrDefault(-1)
-T defaultValue, bool predicate(T)	
-Enumerable.range(1,10).firstOrDefault(-1,"$>15")
-error
+Enumerable.range(1,10).firstOrDefault(-1,"$>15") //=> error
+```
 
-last	T	()	
-Enumerable.range(1,10).last()
-10
+- **last**
+```javascript
+Enumerable.range(1,10).last() //=> 10
+Enumerable.range(1,10).last("$<4") //=> 3
+```
 
-bool predicate(T)	
-Enumerable.range(1,10).last("$<4")
-3
+- **lastOrDefault**
+```javascript
+Enumerable.empty().lastOrDefault(-1) //=> 
+Enumerable.range(1,10).lastOrDefault(-1,"$>15") //=> error
+```
 
-lastOrDefault	T	T defaultValue	
-Enumerable.empty().lastOrDefault(-1)
-T defaultValue, bool predicate(T)	
-Enumerable.range(1,10).lastOrDefault(-1,"$>15")
-single	T	()	
-Enumerable.from("a").single()
-a
+- **single**
+```javascript
+Enumerable.from("a").single() //=> a
+Enumerable.range(1,10).single("$==4") //=> 4
+```
 
-bool predicate(T)	
-Enumerable.range(1,10).single("$==4")
-4
+- **singleOrDefault**
+```javascript
+Enumerable.empty().singleOrDefault(-1) //=> 
+Enumerable.range(1,10).singleOrDefault(-1,"$==15") //=> error
+```
 
-singleOrDefault	T	T defaultValue	
-Enumerable.empty().singleOrDefault(-1)
-T defaultValue, bool predicate(T)	
-Enumerable.range(1,10).singleOrDefault(-1,"$==15")
-error
+- **skip**
+```javascript
+Enumerable.range(1,10).skip(5) //=> 6 7 8 9 10
+```
 
-skip	Enumerable	int count	
-Enumerable.range(1,10).skip(5)
-6
-7
-8
-9
-10
+- **skipWhile**
+```javascript
+Enumerable.range(1,10).skipWhile("$<=5") //=> 6 7 8 9 10
+Enumerable.range(1,10).skipWhile("value,index=>value+index<=5") //=> 4 5 6 7 8 9 10
+```
 
-skipWhile	Enumerable	bool predicate(T)	
-Enumerable.range(1,10).skipWhile("$<=5")
-6
-7
-8
-9
-10
+- **take**
+```javascript
+Enumerable.range(1,10).take(5) //=> 1 2 3 4 5
+```
 
-bool predicate(T, int index)	
-Enumerable.range(1,10).skipWhile("value,index=>value+index<=5")
-4
-5
-6
-7
-8
-9
-10
+- **takeWhile**
+```javascript
+Enumerable.range(1,10).takeWhile("$<=5") //=> 1 2 3 4 5
+Enumerable.range(1,10).takeWhile("value,index=>value+index<=5") //=> 1 2 3
+```
 
-take	Enumerable	int count	
-Enumerable.range(1,10).take(5)
-1
-2
-3
-4
-5
+- **takeExceptLast**
+```javascript
+Enumerable.range(1,10).takeExceptLast() //=> 1 2 3 ... 9
+Enumerable.range(1,10).takeExceptLast(3) //=> 1 2 3 ... 7
+```
 
-takeWhile	Enumerable	bool predicate(T)	
-Enumerable.range(1,10).takeWhile("$<=5")
-1
-2
-3
-4
-5
+- **takeFromLast**
+```javascript
+Enumerable.range(1,10).takeFromLast(3) //=> 8 9 10
+```
 
-bool predicate(T, int index)	
-Enumerable.range(1,10).takeWhile("value,index=>value+index<=5")
-1
-2
-3
+- **indexOf**
+```javascript
+Enumerable.range(1,10).indexOf(3) //=> 2
+Enumerable.range(1,10).indexOf(15) //=> -1
+```
 
-takeExceptLast	Enumerable	()	
-Enumerable.range(1,10).takeExceptLast()
-1
-2
-3
-4
-5
-6
-7
-8
-9
+- **lastIndexOf**
+```javascript
+Enumerable.from([1,2,3,2,5]).lastIndexOf(2) //=> 3
+Enumerable.from([1,2,3,2,5]).lastIndexOf(20) //=> -1
 
-Number count	
-Enumerable.range(1,10).takeExceptLast(3)
-1
-2
-3
-4
-5
-6
-7
-
-takeFromLast	Enumerable	Number count	
-Enumerable.range(1,10).takeFromLast(3)
-8
-9
-10
-
-indexOf	int	T item	
-Enumerable.range(1,10).indexOf(3)
-2
-
-Enumerable.range(1,10).indexOf(15)
--1
-
-lastIndexOf	int	T item	
-Enumerable.from([1,2,3,2,5]).lastIndexOf(2)
-3
-
-Enumerable.from([1,2,3,2,5]).lastIndexOf(20)
--1
 ## Convert Methods
-toArray	Array	()	
-Enumerable.range(1,10).toArray()
-1,2,3,4,5,6,7,8,9,10
+- **toArray**
+```javascript	
+Enumerable.range(1,10).toArray() //=> 1,2,3,4,5,6,7,8,9,10
+```
 
-toLookup	Lookup	TKey keySelector(T)	
+- **toLookup**
+```javascript
 var lookup = Enumerable.from(["temp.xls", "temp.pdf", "temp.jpg", "temp2.pdf"])
 .toLookup("$.match(/\\.(.+$)/)[1]");
 lookup.toEnumerable().select("$.key() + ' : ' + $.toArray()")
-xls : temp.xls
-pdf : temp.pdf,temp2.pdf
-jpg : temp.jpg
-
-TKey keySelector(T), TElement elementSelector(T)	
+//=> xls : temp.xls pdf : temp.pdf,temp2.pdf jpg : temp.jpg
 var lookup = Enumerable.from(["temp.xls", "temp.pdf", "temp.jpg", "temp2.pdf"])
 .toLookup("$.match(/\\.(.+$)/)[1]","$.match(/(.+)\\.[^.]+$/)[1]");
 lookup.toEnumerable().select("$.key() + ' : ' + $.toArray()")
-xls : temp
-pdf : temp,temp2
-jpg : temp
-
-TKey keySelector(T), TElement elementSelector(T), TCompare compareSelector(TKey)	
+//=> xls : temp pdf : temp,temp2 jpg : temp
 var lookup = Enumerable.from(["temp.xls", "temp.pdf", "temp.jpg", "temp2.pdf"])
 .toLookup("","","$.match(/\\.(.+$)/)[1]");
 lookup.toEnumerable().select("$.key() + ' : ' + $.toArray()")
-temp.xls : temp.xls
-temp.pdf : temp.pdf,temp2.pdf
-temp.jpg : temp.jpg
+//=> temp.xls : temp.xls temp.pdf : temp.pdf,temp2.pdf temp.jpg : temp.jpg
+```
 
-toObject	Object	String keySelector(T), T elementSelector(T)	
+- **toObject**
+```javascript	
 var obj = Enumerable.range(1,10).select("value,index=>{id:'id_' + index,value:value}")
 .toObject("$.id","$.value");
 Enumerable.from(obj).select("$.key + ':' + $.value")
-id_0:1
-id_1:2
-id_2:3
-id_3:4
-id_4:5
-id_5:6
-id_6:7
-id_7:8
-id_8:9
-id_9:10
+//=> id_0:1 id_1:2 id_2:3 id_3:4 id_4:5 id_5:6 id_6:7 id_7:8 id_8:9 id_9:10
+```
 
-toDictionary	Dictionary	TKey keySelector(T), TElement elementSelector(T)	
+- **toDictionary**
+```javascript
 var dict = Enumerable.range(1,10).select("value,index=>{id:'id_' + index,value:value}")
 .toDictionary("$.id","$.value");
 dict.toEnumerable().select("$.key + ':' + $.value")
-id_0:1
-id_1:2
-id_2:3
-id_3:4
-id_4:5
-id_5:6
-id_6:7
-id_7:8
-id_8:9
-id_9:10
-
-TKey keySelector(T), TElement elementSelector(T), TCompare compareSelector(TKey)	
+//=> id_0:1 id_1:2 id_2:3 id_3:4 id_4:5 id_5:6 id_6:7 id_7:8 id_8:9 id_9:10
 var dict = Enumerable.range(1,10).select("value,index=>{id:'id_' + index,value:value}")
 .toDictionary("$","$.value","$;id");
 dict.toEnumerable().select("$.key.id + ':' + $.value")
-id_0:1
-id_1:2
-id_2:3
-id_3:4
-id_4:5
-id_5:6
-id_6:7
-id_7:8
-id_8:9
-id_9:10
+//=> id_0:1 id_1:2 id_2:3 id_3:4 id_4:5 id_5:6 id_6:7 id_7:8 id_8:9 id_9:10
+```
 
-toJSONString	String	()	
+- **toJSONString**
+```javascript
 // toJSONString only work Native JSON support browser or include json2.js
 Enumerable.from([{Foo:1, Bar:'z'},{Foo:5, Bar:null}]).toJSONString()
-[{"Foo":1,"Bar":"z"},{"Foo":5,"Bar":null}]
-
-TResult replacer(TKey, TValue)	
+//=> [{"Foo":1,"Bar":"z"},{"Foo":5,"Bar":null}]
 Enumerable.from(["a","b","c"])
 .toJSONString(function(k,v){return (typeof v === 'object') ? v : v.toString().toUpperCase()})
-["A","B","C"]
-
-TResult replacer(TKey, TValue), Number space	
+//=> ["A","B","C"]
 Enumerable.range(1, 5).toJSONString(null, 4)
-[
-    1,
-    2,
-    3,
-    4,
-    5
-]
+//=> [1, 2, 3, 4, 5]
+```
 
-toJoinedString	String	()	
-Enumerable.range(0,10).toJoinedString()
-0123456789
+- **toJoinedString**
+```javascript
+Enumerable.range(0,10).toJoinedString() //=> 0123456789
+Enumerable.range(0,10).toJoinedString("-") //=> 0-1-2-3-4-5-6-7-8-9
+Enumerable.from([{k:"foo"},{k:"bar"}]).toJoinedString("-","$.k") //=> foo-bar
+```
 
-String separator	
-Enumerable.range(0,10).toJoinedString("-")
-0-1-2-3-4-5-6-7-8-9
-
-String separator, T selector(T)	
-Enumerable.from([{k:"foo"},{k:"bar"}]).toJoinedString("-","$.k")
-foo-bar
 ## Action Methods
 doAction	Enumerable	void action(T)	
 Enumerable.range(1,10).doAction(function(i){
