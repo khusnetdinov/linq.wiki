@@ -357,7 +357,7 @@ Enumerable.range(1,10).shuffle() //=> 1 7 4 8 10 ...
 
 ## Grouping Methods
 - **groupBy**	
-```javacript
+```javascript
 Enumerable.range(1,5).groupBy("$%2==0")
 .select("$.key() + ':' + $.toJoinedString('-')")
 //=> false:1-3-5 true:2-4
