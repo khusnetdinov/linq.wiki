@@ -593,225 +593,130 @@ Enumerable.from([{k:"foo"},{k:"bar"}]).toJoinedString("-","$.k") //=> foo-bar
 ```
 
 ## Action Methods
-doAction	Enumerable	void action(T)	
-Enumerable.range(1,10).doAction(function(i){
-    document.write('do:'+ i +'|');})
- .where("$%2==0")
-do:1|do:2|2
-do:3|do:4|4
-do:5|do:6|6
-do:7|do:8|8
-do:9|do:10|10
+- **doAction**
+```javascript
+Enumerable.range(1,10).doAction(function(i){document.write('do:'+ i +'|');}).where("$%2==0")
+//=> do:1|do:2|2 do:3|do:4|4 do:5|do:6|6 do:7|do:8|8 do:9|do:10|10
+Enumerable.range(1,10).doAction(function(value,index){document.write("do:" + index + '-' + value + "<br/>");}).orderBy("").take(2)
+//=> do:0-1 do:1-2 do:2-3 do:3-4 do:4-5 do:5-6 do:6-7 do:7-8 do:8-9 do:9-10 1 2
+```
 
-void action(T, index)	
-Enumerable.range(1,10).doAction(function(value,index){
-    document.write("do:" + index + '-' + value + "<br/>");})
-.orderBy("").take(2)
-do:0-1
-do:1-2
-do:2-3
-do:3-4
-do:4-5
-do:5-6
-do:6-7
-do:7-8
-do:8-9
-do:9-10
-1
-2
-
-forEach	void	void action(T)	
-Enumerable.range(1,10).forEach(function(i){
-    document.write(i);})
-12345678910
-
-void action(T, index)	
-Enumerable.range(1,10).forEach(function(value,index){
-    document.write(index + ':' + value + "<br/>");})
-0:1
-1:2
-2:3
-3:4
-4:5
-5:6
-6:7
-7:8
-8:9
-9:10
-
-bool func(T)	
-Enumerable.range(1, 10).forEach(function(i)
-{
+- **forEach**
+```javascript
+Enumerable.range(1,10).forEach(function(i){document.write(i);}) //=> 12345678910
+Enumerable.range(1,10).forEach(function(value,index){document.write(index + ':' + value + "<br/>");})
+//=> 0:1 1:2 2:3 3:4 4:5 5:6 6:7 7:8 8:9 9:10
+Enumerable.range(1, 10).forEach(function(i){
     if (i % 2 == 0) return; // continue
     if (i > 6) return false; // break
     document.write(i + "<br/>");
-})
-1
-3
-5
-
-bool func(T, index)	
+}) //=> 1 3 5
 Enumerable.repeat("aaa", 10).forEach(function(s,index)
 {
     if (index % 2 == 0) return; // continue
     if (index > 6) return false; // break
     document.write(index + s + "<br/>");
-})
-1aaa
-3aaa
-5aaa
+}) //=> 1aaa 3aaa 5aaa
+```
 
-write	void	()	
-Enumerable.range(1,10).write()
-12345678910
+- **write**
+```javascript
+Enumerable.range(1,10).write() //=> 12345678910
+Enumerable.range(1,10).write("-") //=> 1-2-3-4-5-6-7-8-9-10
+Enumerable.from([{a:"foo",b:1},{a:"bar",b:3}]).write("-","$.a + ':' + $.b") //=> foo:1-bar:3
+```
 
-String separator	
-Enumerable.range(1,10).write("-")
-1-2-3-4-5-6-7-8-9-10
+- **writeLine**
+```javscript
+Enumerable.range(1,10).writeLine() //=> 1 ... 10
+Enumerable.from([{a:"foo",b:1},{a:"bar",b:3}]).writeLine("$.a + ':' + $.b") //=> foo:1 bar:3
+```
 
-String separator, T selector(T)	
-Enumerable.from([{a:"foo",b:1},{a:"bar",b:3}])
-.write("-","$.a + ':' + $.b")
-foo:1-bar:3
-
-writeLine	void	()	
-Enumerable.range(1,10).writeLine()
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-
-T selector(T)	
-Enumerable.from([{a:"foo",b:1},{a:"bar",b:3}])
-.writeLine("$.a + ':' + $.b")
-foo:1
-bar:3
-
-force	void	()	
+- **force**
+```javascript	
 Enumerable.range(1,10).trace().force()
-## Functional Methods
-letBind	Enumerable	Enumerable<TR> func(Enumerable<T>)	
-Enumerable.range(1,10).letBind(function(x){return x.zip(x.skip(1),"x,y=>x + ':' + y")})
-1:2
-2:3
-3:4
-4:5
-5:6
-6:7
-7:8
-8:9
-9:10
+```
 
-share	Enumerable	()	
+## Functional Methods
+- **letBind**
+```javascript
+Enumerable.range(1,10).letBind(function(x){return x.zip(x.skip(1),"x,y=>x + ':' + y")})
+//=> 1:2 2:3 3:4 4:5 5:6 6:7 7:8 8:9 9:10
+```
+- **share**
+```javascript
 var share = Enumerable.range(1,10).share();
 share.take(4).writeLine();
 document.write("--- <br>");
-share.skip(2)
-1
-2
-3
-4
---- 
-7
-8
-9
-10
+share.skip(2) //=> 1 2 3 4 --- 7 8 9 10
+```
 
-memoize	Enumerable	()	
+- **memoize***
+```javascript
 var mem = Enumerable.range(1,10)
 .doAction("document.write('--->' + $ + '<br>')").memoize();
 mem.where("$%2==0").writeLine();
 document.write("--- <br>");
-mem.where("$%2==0")
---->1
---->2
-2
---->3
---->4
-4
---->5
---->6
-6
---->7
---->8
-8
---->9
---->10
-10
---- 
-2
-4
-6
-8
-10
+mem.where("$%2==0"
+//=> --->1 --->2 2 --->3 --->4 4 --->5 --->6 6 ...
+```
+
 ## Error Handling Methods
-catchError	Enumerable	void handler(Error)	
+- **catchError**	
 Enumerable.range(1,10).select(function(i){
     if(i == 5) throw new Error("enumerable_error"); else return i;})
 .catchError("document.write($.message)")
-1
-2
-3
-4
-enumerable_error
+//=> 1 2 3 4 enumerable_error
+```
 
-finallyAction	Enumerable	void finallyAction()	
+- **finallyAction**
+```javascript	
 Enumerable.range(1,5).finallyAction(function(){document.write("finally")})
-1
-2
-3
-4
-5
-finally
+//=> 1 2 3 4 5 finally
+```
+
 ## For Debug Methods
-trace	Enumerable	()	
+- **trace**
+```javascript
 // trace is output to console.log
 Enumerable.range(1,10).trace().force()
-String message	
 Enumerable.range(1,10).trace("Gen").where("$%3==0").trace("Filtered").force()
-String message, T selector(T)	
 Enumerable.from([{a:"foo",b:1},{a:"bar",b:3}])
 .trace("Gen","$.a").force()
+```
+
 ## DisposableEnumerable(inherit Eunmerable)
-dispose	void	()	
+- **dispose**
+```javascript
 Enumerable.range(1,10).share().dispose()
+```
+
 ## Grouping(inherit Eunmerable)
-key	TKey	()	
+- **key**
+```javascript
 Enumerable.from([{id:"foo",x:10},{id:"bar",x:20},{id:"foo",x:100}])
 .groupBy("$.id").toArray()[0] // grouping
-.key()
-foo
+.key() //=> foo
+```
+
 ## Utils
-createLambda	Function	null/undefined	
+- **createLambda**
+```javascript
 Enumerable.Utils.createLambda()
-function (x) { return x; }
-
-Function expression	
 Enumerable.Utils.createLambda(function(x){ return x % 2 == 0})
-function (x){ return x % 2 == 0}
-
-string expression	
 Enumerable.Utils.createLambda("")
-function (x) { return x; }
-
 Enumerable.Utils.createLambda("x, y => x + y")
-function anonymous(x, y
-/**/) {
-return  x + y
-}
-
 Enumerable.Utils.createLambda("$ * $$ * $$$")
-createEnumerable	Enumerable	Func<IEnumerator> getEnumerator	
-Enumerable.Utils.createEnumerable(function(){ return Enumerable.Utils.createEnumerator(); })
-[object Object]
+```
 
-createEnumerator	Enumerable	Action initialize, Action tryGetNext, Action dispose	
+- **createEnumerable**
+```javascript
+Enumerable.Utils.createEnumerable(function(){ return Enumerable.Utils.createEnumerator(); })
+//=> [object Object]
+```
+
+- **createEnumerator**
+```javascript
 var enumerator;
 Enumerable.Utils.createEnumerator(
     function(){ enumerator = Enumerable.range(1,10).getEnumerator(); },
@@ -820,23 +725,36 @@ Enumerable.Utils.createEnumerator(
                     ? this.yieldReturn(enumerator.current())
                     : this.yieldBreak();},
     function(){ enumerator.dispose(); })
-error
+//=> error
+```
 
-extendTo	void	Constructor type	
+- **extendTo**
+```javascript
 Enumerable.Utils.extendTo(Array)
+```
+
 ## IEnumerator
-getEnumerator	IEnumerator	()	
+- **getEnumerator**
+```javascript
 Enumerable.range(1,10).getEnumerator()
-[object Object]
+//=> [object Object]
+```
 
-moveNext	Boolean	()	
-Enumerable.range(1,10).getEnumerator().moveNext()
-true
+- **moveNext**
+```javascript
+Enumerable.range(1,10).getEnumerator().moveNext() //=> true
+```
 
-current	T	()	
+- **current**
+```javascript
 Enumerable.range(1,10).getEnumerator().current()
-dispose	void	()	
+```
+
+- **dispose**
+```javascript
 Enumerable.range(1,10).getEnumerator().dispose()
+```
+
 ## Dictionary
 - **add**
 ```javascript
